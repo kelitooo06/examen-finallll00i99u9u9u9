@@ -1,1 +1,142 @@
+def mostrar_menu():
+    print("="*60)
+    print("1. copias por genero.")
+    print("2. busquedad de albumes por rango de precio.")
+    print("3. actualizar precio de album.")
+    print("4. agregar album.")
+    print("5. eliminar album.")
+    print("6. salir.")
+    print("="*60)
+
+
+def leer_opcion():
+    while True:
+        try:
+            opcion = int(input("ingrese una opcion del 1 al 6: "))
+        except ValueError:
+            print("error, debe de ser un numero entero positivo para continuar.")
+            continue
+        if opcion >= 1 and opcion <= 6:
+            return opcion
+        else:
+            print("debe de ser un numero del 1 al 6 para continuar.")
+
+def copias_genero(albumnes, catalogo, genero):
+    try:
+        genero = input("ingrese el nombre del genero que desea buscar: ").lower()
+        total = 0
+        for copias in genero:
+            if genero == [catalogo][0] or [catalogo][1]:
+                if genero == [albumnes][1] or [catalogo][2]:
+                    total += genero
+                else:
+                    print("error, la copia no esta disponible ")
+            else:
+                print("error, la cantidad de copias del catalogo no esta disponible.")
+    except ValueError:
+        print("error, debe de ser un nombre o album ya en la lista de nuestro dicionario, intente nuevamente")
+
+
+def busqueda_album_rango_precio(albumnes, catalogo, precio_mini, precio_max):
+    codigo = []
+    titulo = input("ingrese el titulo del genero que busca: ").lower()
+    try:
+        precio_mini = int(input("ingrese el precio minino que desea ingresar: "))
+        precio_max = int(input("ingrese el precio minimo que desea ingresar: "))
+    except ValueError:
+        print("el precio minimo debe de ser mayor o igual a cero y menor o igual al precio maximo")
+
+        for albumnes in copias_genero:
+            if precio_mini == albumnes and precio_mini >= catalogo and precio_max == codigo:
+                print("el rango ingresado para el precio minino esta disponible.")
+                if precio_max == albumnes and precio_max >= catalogo and precio_max == codigo:
+                    print("rango disponible")
+                    copias_genero.append(f"{titulo}--{codigo}")
+                else:
+                    print("el rango no conicide con el tipo de genero ni el precio")
+            else:
+                print("el rango del precio maximo no conincide con el tipo de genero ni el precio ")
+
+def actualizar_precio(catalogo, codigo, precio_nuevo):
+    while True:
+        try:
+            codigo_album = input("ingrese el codigo del album que desea buscar: ").upper()
+            if codigo_album == catalogo:
+                precio_nuevo = input("ingrese el precio nuevo que desea: ")
+                if precio_nuevo == codigo:
+                    return True
+                else:
+                    return False
+            else:
+                return False
+        except ValueError:
+            print("el precio ni el valor ingresado es valido intente nuevamente")
+            n = False
+            while n == False:
+                agregar_precio_extra = input("desea actualizar otro precio? (s o n)")
+                if agregar_precio_extra == "s" or agregar_precio_extra == "S":
+                    return agregar_precio_extra
+                else:
+                    return True
+
+def agregar_album(codigo, titulo, artista, genero, año_lazanmiento, sello_discografico, es_nacional, precio, copias):
+
+
+    def validar_codigo(codigo):
+        codigo.strip() != ""
+
+    def validar_titulo(titulo):
+        titulo.strip() != ""
+
+    def validar_artista(artista):
+        artista.strip() != ""
+
+    def validar_genero(genero):
+        artista.strip() != ""
+
+    def validar_año_lazanmiento(texto):
+        try:
+            año_lazanmiento == int(texto) > 0
+        except ValueError:
+            print("debe de ser un numero mayor que cero. intente nuevamente")
+
+    def validar_sello(sello):
+        sello.strip() != ""
+
+    def validar_es_nacional(es_nacional):
+        if es_nacional == "s" and es_nacional == "S":
+            return True
+        else:
+            return False
+
+    if not validar_codigo:
+        print("error, no debe de tener espacios ni vacios")
+        return True
+
+    if not validar_titulo:
+        print("error, no debe de tener espacios ni nada")
+        return True
+
+    if not validar_genero:
+        print("error, no debe de tener nada de espacios y vacios")
+        return True
+    if not validar_artista:
+        print("el nombre del artista no debe de tener espacios ni vacios")
+        return True
+    if not validar_año_lazanmiento:
+        print("el año de lanzamiento debe de ser un numero entero positivo para continuar, no letras")
+        return True
+    if not validar_sello:
+        print("debe de ser letras y que no tenga espacio ni vacios")
+        return True
+
+
+def eliminar_album(albumnes, catalogo, codigo):
+    album_a_eliminar = input("ingrese el nombre del album que desea eliminar:")
+    if album_a_eliminar == albumnes:
+        print("album eliminado correctamente")
+        return True
+    else:
+        print("no se encontro este nombre de album en el dicionario, intente nuevamente.")
+        return False
 
